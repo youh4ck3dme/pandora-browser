@@ -77,7 +77,15 @@ const TabContent = memo(
               onLoad={(e) => {
                 updateTab(tab.id, { isLoading: false });
               }}
+              onError={(e) => {
+                console.error("Iframe load error", e);
+                updateTab(tab.id, { isLoading: false });
+              }}
             />
+            {/* Overlay hint for users if the site refuses to load (X-Frame-Options) */}
+            <div className="absolute bottom-4 right-4 bg-black/80 text-white p-2 rounded-lg text-xs pointer-events-none opacity-50 hover:opacity-100 transition-opacity z-20">
+              If site fails to load, it might be blocked by security policy.
+            </div>
           </>
         )}
       </div>
